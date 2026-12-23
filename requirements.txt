@@ -1,0 +1,6 @@
+earthengine-api
+rasterio
+adjustText
+requests
+numpy
+matplotlib
