@@ -4,6 +4,36 @@
 
 An automated Python-based map generator that enables researchers to create publication-ready study area maps of Bangladesh using their own sampling point coordinates.
 
+## From Sampling Points to Study Area Maps
+
+**1. Select locations** on a normal map. **2. Copy their coordinates** (longitude, latitude). **3. Run GeoInset Bangladesh** in Colab with your study title and points.
+
+The left panels show the exact sampling coordinates over an ordinary OpenStreetMap basemap. The right panels are resized previews of the supplied generated maps, with their original layout, insets, scale bars, north arrows, legend, and credits preserved.
+
+### Barishal — Urban study area (1 point)
+
+| Before · Sampling point | After · Generated study area map |
+| :---: | :---: |
+| ![Barishal input — one sampling point](examples/barishal-input.png) | ![Barishal generated map](examples/barishal-output.png) |
+
+### Kirtonkhola River — Riverine study area (4 points)
+
+| Before · Sampling points | After · Generated study area map |
+| :---: | :---: |
+| ![Kirtonkhola input — four sampling points](examples/kirtonkhola-input.png) | ![Kirtonkhola generated map](examples/kirtonkhola-output.png) |
+
+### Karnaphuli–Bay of Bengal Estuary — Coastal study area (4 points)
+
+| Before · Sampling points | After · Generated study area map |
+| :---: | :---: |
+| ![Karnaphuli input — four sampling points](examples/karnaphuli-input.png) | ![Karnaphuli generated map](examples/karnaphuli-output.png) |
+
+Input maps: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL; markers added using the supplied WGS84 coordinates. Output maps: static demonstration previews of the supplied exports. Main imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics, and the GIS User Community, as credited in the exports); geoBoundaries v6 (CC BY 4.0); JRC Global Surface Water v1.4. Map imagery is Esri and its licensors' intellectual property, copyright © 2026, all rights reserved. See [Esri static map terms](https://doc.esri.com/en/arcgis-online/latest/reference/static-maps.html) and [World Imagery item terms](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9). These examples do not grant permission to redistribute the underlying imagery or reuse it under an open-source license.
+
+The exact example coordinates are available in [sampling-points.csv](examples/sampling-points.csv).
+
+The supplied export metadata identifies the tool as v1.1; the notebook in this repository remains v1.3. The previews are supplied examples rather than a newly verified run of v1.3.
+
 ## Getting started
 
 1. Open `GeoInset_Bangladesh.ipynb` in [Google Colab](https://colab.research.google.com/github/mahamudSES/geoinset-bangladesh/blob/main/GeoInset_Bangladesh.ipynb).
@@ -27,7 +57,7 @@ Google Colab with Python 3, internet access, an Earth Engine-enabled Cloud proje
 | Kirtonkhola River | 4 | Riverine |
 | Karnaphuli–Bay of Bengal Estuary | 4 | Coastal |
 
-All three example inputs are included in the notebook. Generated showcase images are not bundled yet.
+All three example inputs are included in the notebook; the before-and-after previews above illustrate the workflow.
 
 ## Outputs
 
@@ -35,7 +65,7 @@ Each map is exported as PNG (600 DPI), PDF and JSON metadata under `geoinset_out
 
 ## Data and reproducibility
 
-- [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9): default main basemap; live imagery can change and resolution varies. Users must comply with applicable service access, attribution and publication terms. Verify location-specific credits and permissions before redistributing maps. No imagery is bundled.
+- [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9): default main basemap; live imagery can change and resolution varies. Users must comply with applicable service access, attribution and publication terms. Verify location-specific credits and permissions before redistributing maps. Only static demonstration map previews are included, not source imagery or tiles.
 - [Sentinel-2 SR Harmonized](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED): fixed 2024 analysis window; use `basemap="sentinel2"` for the alternative main map. MNDWI water estimates are not independently validated.
 - [geoBoundaries v6](https://developers.google.com/earth-engine/datasets/catalog/WM_geoLab_geoBoundaries_600_ADM2): Bangladesh administrative boundaries, CC BY 4.0.
 - [JRC Global Surface Water v1.4](https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater): historical water occurrence, 1984–2021.
