@@ -1,15 +1,7 @@
 # GeoInset Bangladesh
+> Python and Earth Engine tool for automated Bangladesh study area maps, version 1.4.0.
 
-> Create research study area maps of Bangladesh from sampling coordinates using Python, Google Colab and Google Earth Engine.
-
-The notebook accepts a study title and one or more WGS84 (longitude, latitude) pairs. It exports PNG (600 DPI), PDF and JSON metadata. Coverage is Bangladesh and locations within 10 km of its mapped boundary, with study windows up to 250 km. Earth Engine access and the user's own registered Cloud project are required. The public notebook is v1.3; supplied example exports have v1.1 metadata. Reproduction is not guaranteed pixel-identical, and live execution is not independently verified. No software license is declared; third-party imagery rights apply.
-
-## Documentation
-
-- [README](https://raw.githubusercontent.com/mahamudSES/geoinset-bangladesh/main/README.md): Setup, workflow, Before–After examples and FAQ.
-- [Methodology](https://raw.githubusercontent.com/mahamudSES/geoinset-bangladesh/main/METHODOLOGY.md): Processing steps and limitations.
-- [Data sources](https://raw.githubusercontent.com/mahamudSES/geoinset-bangladesh/main/DATA_SOURCES.md): Attribution and imagery rights.
-- [Notebook](https://github.com/mahamudSES/geoinset-bangladesh/blob/main/GeoInset_Bangladesh.ipynb): Python workflow and examples.
-- [Sampling coordinates](https://raw.githubusercontent.com/mahamudSES/geoinset-bangladesh/main/examples/sampling-points.csv): Example input data.
-- [Citation](https://raw.githubusercontent.com/mahamudSES/geoinset-bangladesh/main/CITATION.cff): Software citation metadata.
-- [CodeMeta](https://raw.githubusercontent.com/mahamudSES/geoinset-bangladesh/main/codemeta.json): Machine-readable software metadata.
+- [README](README.md): usage, examples, FAQ
+- [Methodology](METHODOLOGY.md): workflow and limitations
+- [Data sources](DATA_SOURCES.md): imagery and permissions
+- [Notebook](GeoInset_Bangladesh.ipynb): reproducible Colab workflow

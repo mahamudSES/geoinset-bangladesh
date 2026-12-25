@@ -1,66 +1,66 @@
 # GeoInset Bangladesh
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mahamudSES/geoinset-bangladesh/blob/main/GeoInset_Bangladesh.ipynb)
+Automated study area maps for Bangladesh using Python, GIS, remote sensing and Google Earth Engine. Generate a main map with country and district locator insets from a title and WGS84 sampling coordinates or CSV.
 
-Create research study area maps of Bangladesh from sampling coordinates using Python, Google Colab and Google Earth Engine. Enter a study title and one or more locations to generate a publication-oriented map with satellite imagery, sampling markers, locator insets, scale bars, north arrows and a legend.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mahamudSES/geoinset-bangladesh/blob/main/GeoInset_Bangladesh.ipynb)
 
 ## From sampling points to study area maps
 
-**1. Select locations** on an ordinary map. **2. Copy coordinates** in longitude, latitude order. **3. Run the notebook** in Colab.
+Select locations on an ordinary map, copy the coordinates in longitude, latitude order, and run the notebook.
 
-### Barishal — Urban study area (1 point)
+### Karnaphuli–Bay of Bengal Estuary (4 points)
 
-| Before · Sampling point | After · Generated study area map |
+| Before · Sampling points | After · Generated map |
 | :---: | :---: |
-| ![OpenStreetMap view of Barishal with one urban research sampling point](examples/barishal-input.png) | ![Generated Barishal urban study area map with Bangladesh and regional insets and one sampling point](examples/barishal-output.png) |
+| ![OpenStreetMap view of Karnaphuli estuary with four sampling points](examples/karnaphuli-input.png) | ![Sentinel-2 map of Karnaphuli estuary with sampling points and locator insets](examples/karnaphuli.jpg) |
 
-### Kirtonkhola River — Riverine study area (4 points)
+### Kirtonkhola River (4 points)
 
-| Before · Sampling points | After · Generated study area map |
+| Before · Sampling points | After · Generated map |
 | :---: | :---: |
-| ![OpenStreetMap view of Kirtonkhola River with four riverine sampling points](examples/kirtonkhola-input.png) | ![Generated Kirtonkhola River study area map with four sampling points, locator insets and scale bars](examples/kirtonkhola-output.png) |
+| ![OpenStreetMap view of Kirtonkhola River with four sampling points](examples/kirtonkhola-input.png) | ![Sentinel-2 study area map of Kirtonkhola River](examples/kirtonkhola.jpg) |
 
-### Karnaphuli–Bay of Bengal Estuary — Coastal study area (4 points)
+### Barishal Urban (1 point)
 
-| Before · Sampling points | After · Generated study area map |
+| Before · Sampling point | After · Generated map |
 | :---: | :---: |
-| ![OpenStreetMap view of Karnaphuli–Bay of Bengal Estuary with four coastal sampling points](examples/karnaphuli-input.png) | ![Generated Karnaphuli–Bay of Bengal Estuary study area map with four sampling points and locator insets](examples/karnaphuli-output.png) |
+| ![OpenStreetMap view of Barishal with one sampling point](examples/barishal-input.png) | ![Sentinel-2 Barishal urban study area map](examples/barishal.jpg) |
 
-Input maps: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Output previews credit Esri World Imagery (Esri, Maxar, Earthstar Geographics, GIS User Community), geoBoundaries v6 (CC BY 4.0) and JRC Global Surface Water v1.4. Imagery rights and attribution: [Data sources](DATA_SOURCES.md). [Example coordinates (CSV)](examples/sampling-points.csv).
+Outputs are actual v1.4 development-run Sentinel-2 maps, resized for web display. Original exports are 600 DPI. Input maps: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Outputs contain modified Copernicus Sentinel data (2024), geoBoundaries v6 (CC BY 4.0) and JRC Global Surface Water v1.4. [Example coordinates (CSV)](examples/sampling-points.csv). Barishal coordinates are illustrative, not field-verified.
 
-The supplied output previews have v1.1 export metadata; the notebook is v1.3. They illustrate the design, not an independently verified v1.3 run.
+## Features
 
-## Getting started
+- Automated country and district locator insets, straight connectors, north arrows, scale bars and legends.
+- Custom sampling labels, CSV input, Bengali titles and labels, configurable buffer and water overlays.
+- Sentinel-2 default basemap; optional Esri imagery subject to appropriate access and publication authorization.
+- PNG, PDF and JSON metadata; unique output folders and ZIP download.
 
-1. Open `GeoInset_Bangladesh.ipynb` in [Google Colab](https://colab.research.google.com/github/mahamudSES/geoinset-bangladesh/blob/main/GeoInset_Bangladesh.ipynb).
-2. Create or select a Google Cloud project, enable the Earth Engine API and register the project for Earth Engine access. See [Earth Engine setup](https://developers.google.com/earth-engine/guides/access).
-3. Run the installation and authentication cells. Enter your own Cloud project ID when prompted and authorize access using your Google account. Do not share credentials.
-4. Run the helper and generator cells, then run an example or enter your own title and coordinates in decimal degrees (longitude, latitude; WGS84).
+## Quick start
+
+Open the notebook in Colab. Create or select a Google Cloud project, enable the Earth Engine API and register the project for Earth Engine access. Install dependencies, enter your own Earth Engine-enabled Cloud project ID, authenticate, and run the engine cells. Then run:
 
 ```python
-generate_map("My study area", [(90.365, 22.7045)])
+generate_map("My study area", [(90.365, 22.7045)], basemap="sentinel2")
 ```
 
-## Requirements
+Coordinates are longitude, latitude in WGS84. CSV columns: `longitude,latitude,label` (label optional). For Bengali text run the optional font setup. See [Earth Engine access](https://developers.google.com/earth-engine/guides/access). Requirements: Python 3, internet access, an Earth Engine-enabled project and the packages in [requirements.txt](requirements.txt). Do not share credentials.
 
-Google Colab with Python 3, internet access, an Earth Engine-enabled Cloud project and appropriate access to the imagery service. Python packages: earthengine-api, rasterio, adjustText, requests, numpy and matplotlib. The notebook installs additional packages; `requirements.txt` lists direct dependencies. Versions are recorded in output metadata, not locked in this release.
+## Methodology and reproducibility
 
-## Outputs
+Title and points → input validation → study extent and administrative boundaries → imagery and optional water layers → cartographic layout → PNG/PDF/JSON.
 
-PNG (600 DPI), PDF and JSON metadata are saved in `geoinset_output/`. A Colab cell downloads them as a ZIP. Inspect imagery, labels, scale and boundaries before publication.
+Direct dependency versions are recorded in `requirements.txt` and example metadata. Live services may change; identical pixels are not guaranteed. See [methodology](METHODOLOGY.md) and [data sources](DATA_SOURCES.md).
 
-## Frequently asked questions
+## FAQ
 
-**Can I use my own sampling points?** Yes. Enter a title and one or more WGS84 coordinate pairs (longitude, latitude).
+**Can I use this for another river?** Yes, within Bangladesh and within 10 km of its mapped boundary, with study windows up to 250 km; replace the title and coordinates.
 
-**Does it work outside Bangladesh?** No. v1.3 supports Bangladesh and locations within 10 km of its mapped boundary, with study windows up to 250 km.
+**Why does imagery look blurred?** Sentinel-2 RGB has 10 m native resolution. Higher export DPI does not add spatial detail.
 
-**Do I need Google Earth Engine?** Yes, even with the default Esri imagery. Use your own registered Cloud project.
+**Can I publish Esri maps?** Only when applicable service access, attribution and publication permissions allow it. This repository does not grant those rights.
 
-**Can I use the maps in my research paper?** Review the data and imagery provider terms, retain attribution and check map accuracy before publication. Live imagery and dependencies may change; pixel-identical reproduction is not guaranteed.
+**Is it free to use?** Original code is MIT-licensed; Earth Engine and imagery services have separate eligibility, access and usage terms.
 
-## Documentation
+## Citation and license
 
-- [Methodology and reproducibility](METHODOLOGY.md)
-- [Data sources, attribution and imagery rights](DATA_SOURCES.md)
-- [How to cite this software](CITATION.cff)
+See `CITATION.cff`. MIT applies to original software, not third-party data or imagery. Preserve source credits on maps.

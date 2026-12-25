@@ -1,13 +1,14 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it using the information below."
-title: "GeoInset Bangladesh"
+message: "If you use this software, please cite it."
+title: GeoInset Bangladesh
 type: software
 authors:
   - given-names: "Md Mahamud"
     family-names: "Hasan"
-version: "1.3"
-url: "https://github.com/mahamudSES/geoinset-bangladesh"
-repository-code: "https://github.com/mahamudSES/geoinset-bangladesh"
+version: 1.4.0
+license: MIT
+repository-code: https://github.com/mahamudSES/geoinset-bangladesh
+url: https://github.com/mahamudSES/geoinset-bangladesh
 abstract: "Create research study area maps of Bangladesh from sampling coordinates using Python, Google Colab and Google Earth Engine."
 keywords:
   - Bangladesh

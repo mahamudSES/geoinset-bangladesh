@@ -1,6 +1,6 @@
-earthengine-api
-rasterio
-adjustText
-requests
-numpy
-matplotlib
+earthengine-api==1.7.57
+rasterio==1.5.2
+numpy==2.4.6
+matplotlib==3.10.0
+requests==2.34.2
+Pillow==13.0.0
