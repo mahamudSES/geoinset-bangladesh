@@ -1,0 +1,92 @@
+{
+  "tool": "GeoInset Bangladesh v1.4 draft",
+  "title": "Karnaphuli–Bay of Bengal Estuary",
+  "input_hash": "efcebfd6e31e",
+  "label_overlap_warnings": 0,
+  "points": [
+    {
+      "label": "Point 1",
+      "longitude": 91.80341111,
+      "latitude": 22.22016944
+    },
+    {
+      "label": "Point 2",
+      "longitude": 91.82202778,
+      "latitude": 22.23774167
+    },
+    {
+      "label": "Point 3",
+      "longitude": 91.83275833,
+      "latitude": 22.24865
+    },
+    {
+      "label": "Point 4",
+      "longitude": 91.83305278,
+      "latitude": 22.2669
+    }
+  ],
+  "crs": "EPSG:4326",
+  "bounds_order": "west,south,east,north",
+  "study_bounds": [
+    91.79260151683756,
+    22.212944892163872,
+    91.84386237316245,
+    22.274124547836127
+  ],
+  "region_bounds": [
+    91.0857341687325,
+    21.790126552198412,
+    92.44850181143218,
+    23.05710840183627
+  ],
+  "country_bounds": [
+    86.76319761309053,
+    20.393740457405865,
+    93.92436168869266,
+    26.988457689042004
+  ],
+  "country": "Bangladesh",
+  "region": "Chittagong",
+  "administrative_level": 2,
+  "country_extent_full": true,
+  "region_extent_full": true,
+  "buffer_km": 0.8,
+  "dates": [
+    "2024-01-01",
+    "2024-12-31"
+  ],
+  "sentinel2_scene_count": 89,
+  "selected_scene_date": "2024-01-01",
+  "main_raster_shape": [
+    682,
+    572,
+    3
+  ],
+  "main_requested_scale_m": 10,
+  "regional_requested_scale_m": 109,
+  "mndwi_threshold": 0.3,
+  "jrc_occurrence_threshold_percent": 10,
+  "show_water": true,
+  "main_basemap": "sentinel2",
+  "valid_main_pixel_fraction": 0.9935811988597912,
+  "sources": {
+    "sentinel2": "COPERNICUS/S2_SR_HARMONIZED",
+    "esri_world_imagery": null,
+    "boundaries": "WM/geoLab/geoBoundaries/600/",
+    "historical_water": "JRC/GSW1_4/GlobalSurfaceWater"
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "packages": {
+      "earthengine-api": "1.7.57",
+      "rasterio": "1.5.2",
+      "numpy": "2.4.6",
+      "matplotlib": "3.10.0",
+      "requests": "2.34.2",
+      "Pillow": "13.0.0"
+    }
+  },
+  "dpi": 600,
+  "elapsed_seconds_before_metadata": 44.192,
+  "notes": "Coordinates are user-provided; MNDWI water is not validated; JRC is historical."
+}
