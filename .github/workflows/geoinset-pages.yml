@@ -1,0 +1,44 @@
+name: Deploy GeoInset web extension
+on:
+  push:
+    branches: [main]
+    paths:
+      - GeoInset_Web_Extension.zip
+      - .github/workflows/geoinset-pages.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: geoinset-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Unpack and verify release
+        shell: bash
+        run: |
+          unzip -q GeoInset_Web_Extension.zip -d "$RUNNER_TEMP/geoinset"
+          python - <<'PY'
+          import os, json, hashlib
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "geoinset/docs"
+          manifest = json.loads((root / "asset-manifest.json").read_text())
+          for name, expected in manifest.items():
+              path = root / name
+              assert path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected["sha256"], name
+          assert (root / "index.html").is_file()
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/geoinset/docs
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
