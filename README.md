@@ -1,5 +1,7 @@
 # GeoInset Bangladesh
 
+**No-code web extension:** [Open the map generator](https://mahamudses.github.io/geoinset-bangladesh/) — enter a title and sampling coordinates, generate a study-area map, and export PNG or PDF without an Earth Engine account. The original editable Python/Colab v1.4 workflow below remains available. [Web extension source ZIP](GeoInset_Web_Extension.zip).
+
 Automated study area maps for Bangladesh using Python, GIS, remote sensing and Google Earth Engine. Generate a main map with country and district locator insets from a title and WGS84 sampling coordinates or CSV.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mahamudSES/geoinset-bangladesh/blob/main/GeoInset_Bangladesh.ipynb)
